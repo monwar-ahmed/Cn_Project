@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NetworkChat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-mark">
+        <span class="mark-dot"></span>
+        <span class="mark-dot"></span>
+        <span class="mark-dot"></span>
+      </div>
+      <h1 class="login-title">NetworkChat</h1>
+      <p class="login-subtitle">Real-time messages over a live WebSocket link.</p>
+
+      <label class="login-label" for="nickname-input">Choose a nickname</label>
+      <input
+        id="nickname-input"
+        class="login-input"
+        type="text"
+        placeholder="e.g. Sender"
+        maxlength="20"
+        autocomplete="off"
+      />
+      <button id="join-button" class="login-button">Connect</button>
+      <p id="login-error" class="login-error"></p>
+    </div>
+  </div>
+
+  <div id="chat-screen" class="chat-screen hidden">
+    <header class="chat-header">
+      <div class="header-left">
+        <div class="logo-badge">
+          <span class="mark-dot small"></span>
+          <span class="mark-dot small"></span>
+          <span class="mark-dot small"></span>
+        </div>
+        <div class="header-titles">
+          <h1 class="app-name">NetworkChat</h1>
+          <p class="app-tagline">Peer-to-peer over WebSocket</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="online-count">
+          <span id="online-count-value">0</span> online
+        </div>
+        <div id="connection-status" class="connection-status offline">
+          <span class="status-ring"><span class="status-dot"></span></span>
+          <span id="connection-status-text">Connecting…</span>
+        </div>
+        <button id="clear-chat-button" class="icon-button" title="Clear chat">
+          Clear
+        </button>
+      </div>
+    </header>
+
+    <main id="messages-area" class="messages-area">
+      <div class="date-divider"><span>Today</span></div>
+    </main>
+
+    <footer class="input-bar">
+      <input
+        id="message-input"
+        class="message-input"
+        type="text"
+        placeholder="Type your message…"
+        autocomplete="off"
+        disabled
+      />
+      <button id="send-button" class="send-button" disabled>
+        <span>Send</span>
+      </button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
